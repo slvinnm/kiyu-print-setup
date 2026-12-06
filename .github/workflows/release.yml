@@ -1,0 +1,119 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  validate:
+    name: Validate release material
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install validation tools
+        run: sudo apt-get update && sudo apt-get install -y openssl shellcheck
+      - name: Validate
+        run: bash scripts/validate.sh
+
+  windows:
+    name: Build Windows installer
+    runs-on: windows-latest
+    needs: validate
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Inno Setup
+        shell: pwsh
+        run: choco install innosetup --no-progress -y
+      - name: Compile installer
+        shell: pwsh
+        run: |
+          $iscc = Get-ChildItem 'C:\Program Files*\Inno Setup*\ISCC.exe' -ErrorAction Stop |
+            Sort-Object FullName -Descending | Select-Object -First 1
+          if (-not $iscc) { throw 'ISCC.exe not found' }
+          & $iscc.FullName 'KIYU-Print-Setup.iss'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Force release | Out-Null
+          $installer = Get-ChildItem output\*.exe | Select-Object -First 1
+          Copy-Item $installer.FullName release/KIYU-Print-Setup-windows.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: release/KIYU-Print-Setup-windows.exe
+          if-no-files-found: error
+
+  unix:
+    name: Package macOS and Linux bootstrap
+    runs-on: ubuntu-latest
+    needs: validate
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build archives
+        run: |
+          set -euo pipefail
+          chmod +x platforms/macos/install.sh platforms/linux/install.sh scripts/validate.sh
+          mkdir -p staging/macos/KIYU-Print-Setup-macos staging/linux/KIYU-Print-Setup-linux release
+          for platform in macos linux; do
+            cp platforms/$platform/install.sh staging/$platform/KIYU-Print-Setup-$platform/
+            cp -R provision staging/$platform/KIYU-Print-Setup-$platform/
+            cp README.md SECURITY.md PRODUCTION-CHECKLIST.md staging/$platform/KIYU-Print-Setup-$platform/
+            cp -R docs staging/$platform/KIYU-Print-Setup-$platform/
+          done
+          tar -czf release/KIYU-Print-Setup-macos-universal.tar.gz -C staging/macos KIYU-Print-Setup-macos
+          tar -czf release/KIYU-Print-Setup-linux-universal.tar.gz -C staging/linux KIYU-Print-Setup-linux
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unix
+          path: release/*.tar.gz
+          if-no-files-found: error
+
+  publish:
+    name: Publish GitHub release
+    runs-on: ubuntu-latest
+    needs: [windows, unix]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: release
+          merge-multiple: true
+      - name: Generate checksums and release notes
+        run: |
+          set -euo pipefail
+          cd release
+          sha256sum KIYU-Print-Setup-* > SHA256SUMS
+          cat > RELEASE-NOTES.md <<'EOF'
+          KIYU Print Setup
+          ================
+
+          Bootstrap untuk QZ Tray di komputer pencetak KIYU.
+
+          TERMINAL STATUS: DEVELOPMENT CERTIFICATE
+          ----------------------------------------
+          Build ini memakai development Root CA. Jangan dipakai sebagai trust
+          anchor produksi sampai PRODUCTION-CHECKLIST.md dijalankan.
+
+          Isi:
+          - Windows: installer Inno Setup
+          - macOS: arsip installer bootstrap universal
+          - Linux: arsip installer bootstrap universal
+          - SHA256SUMS
+
+          QZ Tray tidak dibundel. Installer mengunduh rilis resmi QZ Tray yang
+          sudah dipin dan memverifikasi SHA-256 sebelum dijalankan.
+
+          Setelah instalasi, buka KIYU -> Layanan -> Printing -> Hubungkan QZ Tray.
+          QZ Tray hanya dipasang di komputer yang mencetak, bukan di server KIYU.
+          EOF
+          ls -lh
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/*
+          body_path: release/RELEASE-NOTES.md
+          prerelease: true
+          generate_release_notes: true

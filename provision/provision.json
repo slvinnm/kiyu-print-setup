@@ -1,0 +1,16 @@
+[
+  {
+    "description": "KIYU QZ Root CA for trusted local WSS",
+    "type": "ca",
+    "phase": "certgen",
+    "os": "*",
+    "data": "root-ca.crt"
+  },
+  {
+    "description": "KIYU QZ signing certificate for silent print (public certificate only)",
+    "type": "cert",
+    "phase": "startup",
+    "os": "*",
+    "data": "kiyu-qz-signing-certificate.txt"
+  }
+]

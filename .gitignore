@@ -1,0 +1,25 @@
+# Build outputs
+/output/
+/dist/
+*.exe
+*.msi
+*.pkg
+*.dmg
+*.run
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Never commit private keys, passphrases, or signing material
+*.key
+*.key.pem
+*.pem
+*.pfx
+*.p12
+*.pass
+.env
+.env.*
+!/.env.example
