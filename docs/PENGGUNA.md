@@ -30,6 +30,10 @@ menampilkan dialog keamanan atau menolak perintah cetak.
 1. Unduh installer Windows dari halaman Releases v1.0.0.
 2. Jika muncul **Windows protected your PC**, klik **More info**, lalu
    **Run anyway**. Installer belum code-signed; ini peringatan normal.
+
+   ![More info](smartscreen-more-info.png)
+
+   ![Run anyway](smartscreen-run-anyway.png)
 3. Klik kanan lalu **Run as administrator** (atau setujui UAC).
 4. Tunggu proses unduh QZ Tray (sekitar 140 MB) jika QZ belum terpasang.
 5. Selesai. Buka QZ Tray dari tray Windows jika belum terbuka.

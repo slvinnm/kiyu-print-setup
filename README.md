@@ -38,6 +38,11 @@ Lakukan hanya jika installer diunduh dari halaman Releases resmi KIYU dan
 checksum-nya cocok. Jangan menjalankan installer dari mirror atau chat yang tidak
 jelas. Code signing Windows direncanakan pada rilis berikutnya.
 
+Langkah SmartScreen:
+
+1. Klik More info: ![More info](docs/smartscreen-more-info.png)
+2. Klik Run anyway: ![Run anyway](docs/smartscreen-run-anyway.png)
+
 ## Penting: certificate dan private key
 
 Release v1.0.0 membawa material publik:
