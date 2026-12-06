@@ -1,4 +1,4 @@
-# Panduan pengguna — KIYU Print Setup
+# Panduan pengguna — KIYU Print Setup v1.0.0
 
 ## QZ Tray itu apa?
 
@@ -27,11 +27,13 @@ menampilkan dialog keamanan atau menolak perintah cetak.
 
 ### Windows
 
-1. Unduh installer Windows dari halaman Releases.
-2. Klik kanan lalu **Run as administrator** (atau setujui UAC).
-3. Tunggu proses unduh QZ Tray (sekitar 140 MB) jika QZ belum terpasang.
-4. Selesai. Buka QZ Tray dari tray Windows jika belum terbuka.
-5. Di KIYU buka **Layanan -> Printing**, klik **Hubungkan QZ Tray**, pilih
+1. Unduh installer Windows dari halaman Releases v1.0.0.
+2. Jika muncul **Windows protected your PC**, klik **More info**, lalu
+   **Run anyway**. Installer belum code-signed; ini peringatan normal.
+3. Klik kanan lalu **Run as administrator** (atau setujui UAC).
+4. Tunggu proses unduh QZ Tray (sekitar 140 MB) jika QZ belum terpasang.
+5. Selesai. Buka QZ Tray dari tray Windows jika belum terbuka.
+6. Di KIYU buka **Layanan -> Printing**, klik **Hubungkan QZ Tray**, pilih
    printer, isi tujuan **Tiket antrean**, lalu **Test print**.
 
 ### macOS
@@ -49,10 +51,34 @@ menampilkan dialog keamanan atau menolak perintah cetak.
 3. Jalankan QZ Tray dari menu aplikasi.
 4. Lanjutkan dari halaman Printing KIYU.
 
+## Bisa pasang QZ Tray manual?
+
+Bisa. Unduh QZ dari situs resmi:
+
+    https://qz.io/download/
+
+Pasang QZ di komputer yang memiliki printer, lalu jalankan installer KIYU Print
+Setup v1.0.0. Installer akan memakai QZ yang sudah memadai dan menambahkan Root
+CA serta signing certificate KIYU.
+
+Untuk sebagian besar pengguna, installer release KIYU tetap disarankan karena
+QZ, certificate, dan urutan provisioning sudah dicocokkan. QZ resmi tanpa
+certificate KIYU belum cukup untuk silent printing.
+
+## Kalau certificate tidak dipasang?
+
+- QZ dapat terus menampilkan dialog izin atau menolak koneksi lokal.
+- Perintah cetak dari browser dapat ditolak QZ.
+- Test print bisa gagal meskipun printer dan driver sudah benar.
+
+Certificate hanya mengatur kepercayaan QZ. Agar bisa mencetak, driver printer
+tetap harus terpasang dan printer harus terlihat oleh sistem operasi.
+
 ## Yang sering terjadi
 
 | Gejala | Yang dilakukan |
 |---|---|
+| Windows protected your PC | Klik More info lalu Run anyway, hanya untuk installer dari release resmi KIYU. |
 | QZ tidak terdeteksi | Pastikan QZ Tray berjalan di komputer yang sama dengan browser, lalu klik Hubungkan lagi. |
 | Masih ada dialog QZ | Pastikan installer certificate terbaru sudah dipasang. Jangan mencampur certificate dari server lain. |
 | Printer tidak muncul | Pasang driver, test page dari OS, restart QZ, lalu scan ulang. |

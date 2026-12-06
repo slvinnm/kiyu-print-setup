@@ -87,15 +87,17 @@ jobs:
           cd release
           sha256sum KIYU-Print-Setup-* > SHA256SUMS
           cat > RELEASE-NOTES.md <<'EOF'
-          KIYU Print Setup
-          ================
+          KIYU Print Setup v1.0.0
+          ======================
 
-          Bootstrap untuk QZ Tray di komputer pencetak KIYU.
+          Bootstrap QZ Tray dan certificate KIYU untuk komputer pencetak.
 
-          TERMINAL STATUS: DEVELOPMENT CERTIFICATE
-          ----------------------------------------
-          Build ini memakai development Root CA. Jangan dipakai sebagai trust
-          anchor produksi sampai PRODUCTION-CHECKLIST.md dijalankan.
+          Windows SmartScreen
+          -------------------
+          Installer belum code-signed. Jika muncul "Windows protected your PC":
+          1. Klik More info.
+          2. Klik Run anyway.
+          3. Jalankan hanya installer dari release resmi KIYU ini.
 
           Isi:
           - Windows: installer Inno Setup
@@ -115,5 +117,5 @@ jobs:
         with:
           files: release/*
           body_path: release/RELEASE-NOTES.md
-          prerelease: true
+          prerelease: false
           generate_release_notes: true

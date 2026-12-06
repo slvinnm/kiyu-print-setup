@@ -1,28 +1,32 @@
-# Production release checklist
+# Release v1 checklist
 
-This repository currently carries a **development** Root CA (KIYU Print Setup
-DEV). Do not distribute it as a production trust anchor.
+Use this checklist before publishing or rotating the KIYU Print Setup release.
 
-Before creating a customer-facing release:
+## Certificate and keys
 
-- [ ] Generate a production Root CA offline, with a documented owner and backup.
-- [ ] Generate a production QZ signing certificate/key pair; keep the private key
-      only on the KIYU backend, never in this repository or CI logs.
-- [ ] Replace provision/root-ca.crt and
-      provision/kiyu-qz-signing-certificate.txt with the production public
-      certificates.
-- [ ] Update the certificate labels and the installer AppName/version; remove
-      "DEV" from the release filename.
-- [ ] Confirm the backend digital-certificate.txt is exactly the public signing
-      certificate included here, and that its private key matches the backend
-      private-key.pem.
-- [ ] Run the Windows/macOS/Linux clean-VM tests, including first QZ prompt,
-      silent print, certificate rotation, and uninstall/rollback.
-- [ ] Code-sign the Windows installer and notarize the macOS package before
-      release. Unsigned builds trigger SmartScreen/Gatekeeper warnings.
+- [ ] Confirm provision/root-ca.crt is the Root CA intended for this release.
+- [ ] Confirm provision/kiyu-qz-signing-certificate.txt matches the backend
+      digital-certificate.txt and its private key.
+- [ ] Confirm no private key, passphrase, PFX/P12, or customer credential is in
+      the repository or CI logs.
+- [ ] Keep the Root CA private key offline with documented custody and backup.
+- [ ] For certificate rotation, publish a new installer release and update the
+      backend signing material together.
+
+## Build and release
+
+- [ ] Run scripts/validate.sh.
+- [ ] Compile KIYU-Print-Setup.iss with Inno Setup 7.
+- [ ] Test install, upgrade, repeat install, and rollback on clean Windows x64
+      and ARM64 machines.
+- [ ] Test macOS Intel/Apple Silicon and Linux x86_64/ARM64 where supported.
 - [ ] Publish SHA-256 checksums with the release.
-- [ ] Update the KIYU printing guide with the final release URL.
-- [ ] Rotate the development CA or explicitly revoke it after migration.
+- [ ] Verify the Windows SmartScreen instructions in README and the printing
+      guide.
+- [ ] Code-sign the Windows installer and notarize macOS artifacts when signing
+      credentials are available. Release v1.0.0 is unsigned and will show
+      SmartScreen/Gatekeeper warnings.
+- [ ] Update the KIYU printing guide with the final release tag.
 
 ## Release assets
 

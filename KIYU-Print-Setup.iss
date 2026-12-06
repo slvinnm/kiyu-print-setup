@@ -1,21 +1,21 @@
 ; ============================================================================
-; KIYU Print Setup - Development installer
+; KIYU Print Setup - release v1 installer
 ; Inno Setup 7.1.1 (recommended; 6.7.4+ should also support the used APIs)
 ;
 ; Downloads the official, pinned QZ Tray release at install time, verifies its
-; SHA-256, installs QZ silently, then provisions the KIYU development Root CA.
+; SHA-256, installs QZ silently, then provisions the KIYU Root CA and signing certificate.
 ;
 ; IMPORTANT:
-; - This is a DEVELOPMENT build. Do not distribute to production customers.
-; - Replace the DEV CA file/name and build a separate PROD installer later.
+; - This is release v1.0.0. It contains public certificates only.
+; - Never add private keys or passphrases to this installer.
 ; - Never put Root CA private keys or QZ signing private keys in this project.
 ; - This script intentionally stops if it finds an unrelated QZ provision.json
 ;   or a different authcert.override setting. It will not overwrite another
 ;   application's QZ provisioning or trust configuration.
 ; ============================================================================
 
-#define MyAppName "KIYU Print Setup DEV"
-#define MyAppVersion "0.1.1"
+#define MyAppName "KIYU Print Setup"
+#define MyAppVersion "1.0.0"
 #define QzRelease "2.3.0"
 #define QzRootCertificateFile "root-ca.crt"
 #define QzSigningCertificateFile "kiyu-qz-signing-certificate.txt"
@@ -53,7 +53,7 @@ ArchitecturesAllowed=x64compatible arm64
 ArchitecturesInstallIn64BitMode=x64compatible arm64
 
 OutputDir=output
-OutputBaseFilename=KIYU-Print-Setup-DEV-{#MyAppVersion}
+OutputBaseFilename=KIYU-Print-Setup-v{#MyAppVersion}
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern

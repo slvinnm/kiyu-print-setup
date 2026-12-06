@@ -27,9 +27,10 @@ certificate (authcert.override). It does **not** install the Root CA into the
 Windows/macOS/Linux system trust store. A CI check verifies the public
 certificate chain and rejects private-key material.
 
-Do not publish a development Root CA to customers. A development CA whose private
-key has ever been on a developer machine is not suitable for production trust.
-Replace it with a separately generated production CA and publish a new release.
+The public Root CA in this repository is the trust anchor used by release v1.0.0.
+Its private key must be kept offline and must never be published. If the CA is
+rotated, publish a new installer release and rotate the backend signing key and
+certificate together.
 
 ## Reporting a vulnerability
 
