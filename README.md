@@ -68,6 +68,21 @@ backend dan public certificate di paket harus diganti bersamaan.
 | scripts/validate.sh | Validasi material publik dan provisioning |
 | .github/workflows | Build CI dan release GitHub |
 
+## Perangkat lunak pihak ketiga
+
+Paket ini menggunakan **QZ Tray**, perangkat lunak pihak ketiga yang
+dikembangkan oleh **QZ Industries, LLC**. KIYU Print Setup tidak memiliki atau
+mengklaim kepemilikan atas QZ Tray.
+
+- Situs resmi: https://qz.io
+- Unduhan resmi: https://qz.io/download
+- Repositori resmi: https://github.com/qzind/tray
+- Dokumentasi lisensi: https://qz.io/docs/licensing
+- Lisensi upstream: https://github.com/qzind/tray/blob/master/LICENSE.txt
+
+QZ Tray memiliki ketentuan lisensi tersendiri. Rincian dan atribusi lengkap ada
+di [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
 ## Windows
 
 Prasyarat: Windows 10/11 x64 atau ARM64, hak administrator, koneksi internet.
