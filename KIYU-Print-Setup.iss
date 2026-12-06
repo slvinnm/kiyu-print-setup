@@ -311,6 +311,9 @@ var
   ProvisionHash: String;
   ExistingProvisionHash: String;
   WaitIndex: Integer;
+  EscapedRoot: String;
+  DuplicateAuthcert: String;
+  NormalizedProperties: String;
 begin
   QzDir := QzInstallDirectory();
   ProvisionDir := QzDir + '\provision';
@@ -400,12 +403,23 @@ begin
   WizardForm.StatusLabel.Caption := 'Mengaktifkan kepercayaan KIYU Root CA...';
 
   StopQzTray();
+
+  // Do not launch qz-tray-console.exe here: that wrapper opens a cmd.exe /k
+  // window, which looks alarming during a silent installer. Invoke the bundled
+  // JRE directly with javaw.exe (no console) and the same arguments QZ uses.
   RunChecked(
-    QzDir + '\qz-tray-console.exe',
-    'certgen',
+    QzDir + '\runtime\bin\javaw.exe',
+    '-Xms512m -Djna.nosys=true -jar "' + QzDir + '\qz-tray.jar" certgen',
     QzDir,
     'QZ Tray certificate provisioning'
   );
+
+  // QZ writes paths escaped in qz-tray.properties. Repeated certgen runs can
+  // append the same KIYU certificate twice; keep the property idempotent.
+  EscapedRoot := RootCertificatePath;
+  StringChangeEx(EscapedRoot, '\', '\\', False);
+  StringChangeEx(EscapedRoot, ':', '\:', False);
+  DuplicateAuthcert := 'authcert.override=' + EscapedRoot + ';' + EscapedRoot;
 
   // QZ's Windows launcher can return before the Java process has flushed
   // qz-tray.properties. Poll instead of treating a transient missing file as a
@@ -415,7 +429,19 @@ begin
     if FileExists(PropertiesFile) and LoadStringFromFile(PropertiesFile, ExistingPropertiesText) then
       if (Pos('authcert.override=', ExistingPropertiesText) > 0) and
          (Pos('{#QzRootCertificateFile}', ExistingPropertiesText) > 0) then
+      begin
+        NormalizedProperties := ExistingPropertiesText;
+        while Pos(DuplicateAuthcert, NormalizedProperties) > 0 do
+          StringChangeEx(
+            NormalizedProperties,
+            DuplicateAuthcert,
+            'authcert.override=' + EscapedRoot,
+            False
+          );
+
+        SaveStringToFile(PropertiesFile, NormalizedProperties, False);
         Exit;
+      end;
 
     Sleep(500);
   end;

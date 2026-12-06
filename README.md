@@ -55,6 +55,8 @@ Prasyarat: Windows 10/11 x64 atau ARM64, hak administrator, koneksi internet.
 4. Setelah selesai, QZ Tray dibuka sebagai user asli.
 5. Kembali ke KIYU, buka **Layanan → Printing**, hubungkan QZ, lalu pilih printer.
 
+Installer menjalankan `certgen` lewat `javaw.exe` bawaan QZ, sehingga tidak membuka jendela Command Prompt. Jendela terminal hanya muncul jika memakai build lama atau menjalankan `qz-tray-console.exe` secara manual.
+
 Installer tidak membuat entri uninstall karena ini adalah alat provisioning.
 Jangan menghapus QZ Tray jika komputer lain masih membutuhkannya.
 
